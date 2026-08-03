@@ -2,7 +2,7 @@
 <html lang="fr" data-lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Herio Marketing Digital — Kenitra | Agence 360° Normes 2026</title>
 <meta name="description" content="Herio Marketing Digital Kenitra — Sites web nouvelle génération, WordPress, Shopify, SEO/SEM, Ads Google/Meta/TikTok/YouTube, gestion réseaux sociaux, Google My Business.">
 <link rel="icon" type="image/jpeg" href="https://i.imgur.com/TZeirHS.jpeg">
@@ -40,12 +40,14 @@
   }
 
   *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth; overflow-x:hidden;}
   body{
     font-family:'Manrope', sans-serif;
     color:var(--sand);
     background:var(--ink);
     overflow-x:hidden;
+    width:100%;
+    max-width:100vw;
   }
   h1,h2,h3{
     font-family:'Fraunces', serif;
@@ -70,6 +72,9 @@
     display:flex;
     align-items:center;
     padding:7rem 6vw 5rem;
+    padding-top:calc(7rem + env(safe-area-inset-top));
+    padding-left:calc(6vw + env(safe-area-inset-left));
+    padding-right:calc(6vw + env(safe-area-inset-right));
     scroll-margin-top:70px;
   }
   .world-label{
@@ -91,7 +96,11 @@
     display:flex;
     align-items:center;
     justify-content:space-between;
+    gap:0.5rem;
     padding:1.1rem 6vw;
+    padding-top:calc(1.1rem + env(safe-area-inset-top));
+    padding-left:calc(6vw + env(safe-area-inset-left));
+    padding-right:calc(6vw + env(safe-area-inset-right));
     background:rgba(10,10,25,0.55);
     backdrop-filter:blur(14px);
     border-bottom:1px solid rgba(212,175,55,0.18);
@@ -162,7 +171,7 @@
   }
   .burger{
     display:none;
-    width:38px; height:38px;
+    width:42px; height:42px;
     border-radius:50%;
     border:1px solid rgba(243,234,210,0.25);
     background:transparent;
@@ -184,15 +193,16 @@
     .nav-links{
       display:none;
       position:fixed;
-      top:68px; left:0; right:0;
+      top:calc(68px + env(safe-area-inset-top)); left:0; right:0;
       flex-direction:column;
       align-items:stretch;
       gap:0.5rem;
       background:rgba(5,5,15,0.98);
       backdrop-filter:blur(16px);
       padding:1.2rem 6vw 1.8rem;
+      padding-bottom:calc(1.8rem + env(safe-area-inset-bottom));
       border-bottom:1px solid rgba(212,175,55,0.25);
-      max-height:calc(100vh - 68px);
+      max-height:calc(100vh - 68px - env(safe-area-inset-top));
       overflow-y:auto;
       z-index:99;
     }
@@ -315,6 +325,33 @@
   }
   @keyframes spin{ to{ transform:translateY(-50%) rotate(360deg);} }
   .hero-inner{max-width:640px; position:relative; z-index:2;}
+  .promo-flyer{
+    display:inline-block;
+    position:relative;
+    max-width:220px;
+    margin-bottom:1.6rem;
+    border-radius:16px;
+    overflow:hidden;
+    border:2px solid var(--gold);
+    box-shadow:0 10px 40px rgba(212,175,55,0.35);
+    animation:promoPulse 2.4s ease-in-out infinite;
+  }
+  .promo-flyer img{ width:100%; display:block; }
+  .promo-badge{
+    display:block;
+    text-align:center;
+    font-family:'Space Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.03em;
+    padding:0.5rem;
+    background:var(--gold);
+    color:var(--ink);
+    font-weight:700;
+  }
+  @keyframes promoPulse{
+    0%,100%{ box-shadow:0 10px 40px rgba(212,175,55,0.35); transform:scale(1); }
+    50%{ box-shadow:0 10px 55px rgba(212,175,55,0.6); transform:scale(1.015); }
+  }
   #accueil h1{
     font-size:clamp(2.6rem, 6vw, 4.6rem);
     color:var(--sand);
@@ -558,20 +595,24 @@
   #gallery .eyebrow{ color:var(--cyan); }
   .gallery-layout{
     position:relative; z-index:2;
-    display:grid;
-    grid-template-columns:280px 1fr;
+    display:flex;
+    flex-direction:column;
     gap:2rem;
     width:100%;
-    align-items:start;
   }
-  @media (max-width:900px){ .gallery-layout{ grid-template-columns:1fr; } }
+  .video-row{
+    display:flex;
+    gap:1.2rem;
+    flex-wrap:wrap;
+  }
   .gallery-video{
     border-radius:20px;
     overflow:hidden;
     border:1px solid rgba(34,211,238,0.35);
     aspect-ratio:9/16;
     width:100%;
-    max-width:280px;
+    max-width:230px;
+    flex:1 1 200px;
   }
   .gallery-video iframe{ width:100%; height:100%; border:0; }
   .gallery-grid{
@@ -610,7 +651,7 @@
     box-shadow:0 20px 60px rgba(0,0,0,0.6);
   }
   .lightbox-close{
-    position:fixed; top:1.4rem; right:1.4rem;
+    position:fixed; top:calc(1.4rem + env(safe-area-inset-top)); right:calc(1.4rem + env(safe-area-inset-right));
     width:42px; height:42px;
     border-radius:50%;
     border:1px solid rgba(255,255,255,0.3);
@@ -768,6 +809,7 @@
   footer{
     text-align:center;
     padding:2.2rem 6vw;
+    padding-bottom:calc(2.2rem + env(safe-area-inset-bottom));
     background:#050713;
     font-family:'Space Mono', monospace;
     font-size:0.72rem;
@@ -776,7 +818,7 @@
   }
 
   @media (max-width:640px){
-    section{ padding:6.5rem 6vw 4rem; }
+    section{ padding:6.5rem 6vw 4rem; padding-top:calc(6.5rem + env(safe-area-inset-top)); }
     .compass{ display:none; }
     .contact-card{ padding:1.5rem; }
   }
@@ -812,6 +854,10 @@
 <section id="accueil">
   <div class="compass" aria-hidden="true"><span>N · KENITRA</span></div>
   <div class="hero-inner">
+    <a href="https://wa.me/212600082186?text=Hola%2C+quiero+m%C3%A1s+info+sobre+la+oferta" target="_blank" rel="noopener" class="promo-flyer">
+      <img src="https://i.imgur.com/3EMUpdw.jpeg" alt="Oferta especial Herio Marketing Digital">
+      <span class="promo-badge" data-i18n="hero.promo">🔥 Oferta especial — toca para más info</span>
+    </a>
     <p class="eyebrow" style="color:var(--gold)" data-i18n="hero.eyebrow">Agencia 360° · Kenitra, Marruecos</p>
     <h1 data-i18n-html="hero.title">Cada botón abre <em>un mundo</em>.<br>Cada mundo hace crecer<br>tu marca.</h1>
     <p class="lede" data-i18n="hero.lede">Herio Marketing Digital crea ecosistemas digitales completos, normas 2026: sitios web nueva generación, posicionamiento, publicidad y gestión de comunidad — pensados para convertir cada visitante en cliente.</p>
@@ -942,8 +988,16 @@
   </div>
 
   <div class="gallery-layout">
-    <div class="gallery-video">
-      <iframe src="https://www.youtube.com/embed/Kwr-SRy-gWA" title="Herio Marketing Digital — Vidéo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    <div class="video-row">
+      <div class="gallery-video">
+        <iframe src="https://www.youtube.com/embed/Kwr-SRy-gWA" title="Herio Marketing Digital — Vidéo 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="gallery-video">
+        <iframe src="https://www.youtube.com/embed/utkY-KzEeFQ" title="Herio Marketing Digital — Vidéo 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="gallery-video">
+        <iframe src="https://www.youtube.com/embed/Z7EWdP4vWYc" title="Herio Marketing Digital — Vidéo 3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
     </div>
     <div class="gallery-grid">
       <div class="gallery-photo"><img src="https://i.imgur.com/IFLiMcP.png" alt="Herio Marketing Digital — galería 1" loading="lazy"></div>
@@ -1216,6 +1270,7 @@
       "hero.cta1":"Démarrer mon projet","hero.cta2":"Explorer les mondes ↓",
       "hero.t1":"Sites Web","hero.t2":"SEO / SEM / Ads","hero.t3":"Réseaux Sociaux","hero.t4":"Google Maps",
       "hero.guarantee":"🛡️ Garantie 1 an · Service après-vente 24/7",
+      "hero.promo":"🔥 Offre spéciale — touchez pour en savoir plus",
       "about.label":"Monde 01.5 — Qui sommes-nous","about.eyebrow":"À Propos de Nous","about.title":"Une vraie expérience, de vrais résultats.","about.desc":"Des décennies d'expérience combinée soutiennent chaque projet que nous livrons.",
       "about.stat1":"Ans d'expérience en marketing en général, avec des stratégies 360°.","about.stat2":"Ans d'expérience entre études et professionnalisme en marketing digital.","about.stat3":"De nos clients très contents et satisfaits du résultat.","about.stat4":"Nous maîtrisons l'espagnol, le français, l'arabe, l'anglais et l'italien.",
       "about.signature":"Tous nos sites portent la signature de développement de Herio Marketing Digital.",
@@ -1245,7 +1300,7 @@
       "maps.c1t":"Création de fiche GMB","maps.c1d":"Mise en place complète de votre établissement sur Google Maps.",
       "maps.c2t":"Optimisation continue","maps.c2d":"Catégorie, description, photos et horaires tenus à jour en permanence.",
       "maps.c3t":"Gestion des avis","maps.c3d":"Suivi et réponse aux avis clients pour renforcer votre réputation locale.",
-      "gallery.label":"Monde 06 — Galerie","gallery.eyebrow":"En action","gallery.title":"Nos réalisations en images.","gallery.desc":"Un aperçu de nos créations et de nos contenus vidéo pour nos clients.","gallery.note":"* Espace réservé pour vos photos — envoyez-les et nous les intégrons directement au site, sans dépendre d'aucun service externe.",
+      "gallery.label":"Monde 06 — Galerie","gallery.eyebrow":"En action","gallery.title":"Nos réalisations en images.","gallery.desc":"Un aperçu de nos créations et de nos contenus vidéo pour nos clients.",
       "clients.label":"Monde 07 — Portfolio","clients.eyebrow":"Nos Clients en Espagne",
       "clients.title":"Chaque bouton, un autre <span style=\"color:var(--gold)\">monde</span> réel.",
       "clients.desc":"Voici quelques entreprises qui font confiance à Herio Marketing Digital — de Getafe à Ibiza et Aranjuez. Touchez une carte pour aller directement sur son site en ligne.",
@@ -1271,6 +1326,7 @@
       "hero.cta1":"ابدأ مشروعي","hero.cta2":"اكتشف العوالم ↓",
       "hero.t1":"مواقع الويب","hero.t2":"SEO / SEM / إعلانات","hero.t3":"شبكات التواصل","hero.t4":"خرائط جوجل",
       "hero.guarantee":"🛡️ ضمان لمدة سنة · خدمة ما بعد البيع على مدار الساعة",
+      "hero.promo":"🔥 عرض خاص — اضغط لمزيد من المعلومات",
       "about.label":"عالم 01.5 — من نحن","about.eyebrow":"من نحن","about.title":"خبرة حقيقية، نتائج حقيقية.","about.desc":"عقود من الخبرة المشتركة تدعم كل مشروع ننجزه.",
       "about.stat1":"سنوات من الخبرة في التسويق بشكل عام، باستراتيجيات 360°.","about.stat2":"سنوات من الخبرة بين الدراسة والاحترافية في التسويق الرقمي.","about.stat3":"من عملائنا سعداء جداً وراضون عن النتيجة.","about.stat4":"نتقن الإسبانية والفرنسية والعربية والإنجليزية والإيطالية.",
       "about.signature":"جميع مواقعنا تحمل توقيع تطوير هيريو ماركتينغ ديجيتال.",
@@ -1300,7 +1356,7 @@
       "maps.c1t":"إنشاء ملف GMB","maps.c1d":"إعداد كامل لنشاطك التجاري على خرائط جوجل.",
       "maps.c2t":"تحسين مستمر","maps.c2d":"الفئة والوصف والصور وأوقات العمل محدثة دائماً.",
       "maps.c3t":"إدارة التقييمات","maps.c3d":"متابعة والرد على تقييمات العملاء لتعزيز سمعتك المحلية.",
-      "gallery.label":"عالم 06 — معرض الصور","gallery.eyebrow":"في العمل","gallery.title":"أعمالنا بالصور.","gallery.desc":"لمحة عن إبداعاتنا ومحتوى الفيديو الخاص بعملائنا.","gallery.note":"* مساحة مخصصة لصورك — أرسلها وسنقوم بدمجها مباشرة في الموقع، دون الاعتماد على أي خدمة خارجية.",
+      "gallery.label":"عالم 06 — معرض الصور","gallery.eyebrow":"في العمل","gallery.title":"أعمالنا بالصور.","gallery.desc":"لمحة عن إبداعاتنا ومحتوى الفيديو الخاص بعملائنا.",
       "clients.label":"عالم 07 — أعمالنا","clients.eyebrow":"عملاؤنا في إسبانيا",
       "clients.title":"كل زر، <span style=\"color:var(--gold)\">عالم</span> حقيقي آخر.",
       "clients.desc":"هؤلاء بعض الأعمال التي تثق في هيريو ماركتينغ ديجيتال — من خيتافي إلى إيبيزا وأرانخويز. اضغط على أي بطاقة لتنتقل مباشرة إلى موقعها الحقيقي.",
@@ -1326,6 +1382,7 @@
       "hero.cta1":"Start my project","hero.cta2":"Explore the worlds ↓",
       "hero.t1":"Websites","hero.t2":"SEO / SEM / Ads","hero.t3":"Social Media","hero.t4":"Google Maps",
       "hero.guarantee":"🛡️ 1-Year Warranty · 24/7 After-Sales Service",
+      "hero.promo":"🔥 Special Offer — tap for more info",
       "about.label":"World 01.5 — About Us","about.eyebrow":"About Us","about.title":"Real experience, real results.","about.desc":"Decades of combined experience back every project we deliver.",
       "about.stat1":"Years of experience in marketing in general, with 360° strategies.","about.stat2":"Years of experience between studies and professionalism in digital marketing.","about.stat3":"Of our clients very happy and satisfied with the result.","about.stat4":"We master Spanish, French, Arabic, English and Italian.",
       "about.signature":"All our websites carry the development signature of Herio Marketing Digital.",
@@ -1355,7 +1412,7 @@
       "maps.c1t":"GMB Listing Creation","maps.c1d":"Complete setup of your business on Google Maps.",
       "maps.c2t":"Continuous Optimization","maps.c2d":"Category, description, photos and hours always up to date.",
       "maps.c3t":"Review Management","maps.c3d":"Monitoring and responding to customer reviews to strengthen your local reputation.",
-      "gallery.label":"World 06 — Gallery","gallery.eyebrow":"In Action","gallery.title":"Our work in pictures.","gallery.desc":"A glimpse of our creations and video content for our clients.","gallery.note":"* Space reserved for your photos — send them over and we'll embed them directly into the site, with no dependency on any external service.",
+      "gallery.label":"World 06 — Gallery","gallery.eyebrow":"In Action","gallery.title":"Our work in pictures.","gallery.desc":"A glimpse of our creations and video content for our clients.",
       "clients.label":"World 07 — Portfolio","clients.eyebrow":"Our Clients in Spain",
       "clients.title":"Every button, another real <span style=\"color:var(--gold)\">world</span>.",
       "clients.desc":"These are some of the businesses that trust Herio Marketing Digital — from Getafe to Ibiza and Aranjuez. Tap any card to jump straight to their live website.",
@@ -1381,6 +1438,7 @@
       "hero.cta1":"Inizia il mio progetto","hero.cta2":"Esplora i mondi ↓",
       "hero.t1":"Siti Web","hero.t2":"SEO / SEM / Ads","hero.t3":"Social Media","hero.t4":"Google Maps",
       "hero.guarantee":"🛡️ Garanzia 1 anno · Assistenza post-vendita 24/7",
+      "hero.promo":"🔥 Offerta speciale — tocca per saperne di più",
       "about.label":"Mondo 01.5 — Chi siamo","about.eyebrow":"Chi Siamo","about.title":"Esperienza reale, risultati reali.","about.desc":"Decenni di esperienza combinata sostengono ogni progetto che realizziamo.",
       "about.stat1":"Anni di esperienza nel marketing in generale, con strategie 360°.","about.stat2":"Anni di esperienza tra studi e professionalità nel marketing digitale.","about.stat3":"Dei nostri clienti molto contenti e soddisfatti del risultato.","about.stat4":"Padroneggiamo spagnolo, francese, arabo, inglese e italiano.",
       "about.signature":"Tutti i nostri siti portano la firma di sviluppo di Herio Marketing Digital.",
@@ -1410,7 +1468,7 @@
       "maps.c1t":"Creazione scheda GMB","maps.c1d":"Configurazione completa della tua attività su Google Maps.",
       "maps.c2t":"Ottimizzazione continua","maps.c2d":"Categoria, descrizione, foto e orari sempre aggiornati.",
       "maps.c3t":"Gestione recensioni","maps.c3d":"Monitoraggio e risposta alle recensioni per rafforzare la tua reputazione locale.",
-      "gallery.label":"Mondo 06 — Galleria","gallery.eyebrow":"In azione","gallery.title":"Il nostro lavoro in immagini.","gallery.desc":"Uno sguardo alle nostre creazioni e ai contenuti video per i nostri clienti.","gallery.note":"* Spazio riservato alle tue foto — inviacele e le integriamo direttamente nel sito, senza dipendere da alcun servizio esterno.",
+      "gallery.label":"Mondo 06 — Galleria","gallery.eyebrow":"In azione","gallery.title":"Il nostro lavoro in immagini.","gallery.desc":"Uno sguardo alle nostre creazioni e ai contenuti video per i nostri clienti.",
       "clients.label":"Mondo 07 — Portfolio","clients.eyebrow":"I nostri clienti in Spagna",
       "clients.title":"Ogni bottone, un altro <span style=\"color:var(--gold)\">mondo</span> reale.",
       "clients.desc":"Ecco alcune delle attività che si affidano a Herio Marketing Digital — da Getafe a Ibiza e Aranjuez. Tocca una card per andare direttamente al loro sito live.",
